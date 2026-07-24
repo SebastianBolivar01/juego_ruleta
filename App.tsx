@@ -1,20 +1,40 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppProvider } from './src/context/AppContext';
+import { RootStackParamList } from './src/types/navigation';
+import HomeScreen from './src/screens/HomeScreen';
+import GameSetupScreen from './src/screens/GameSetupScreen';
+import RuletaScreen from './src/screens/RuletaScreen';
+import RetosScreen from './src/screens/RetosScreen';
+import VerdadOShotScreen from './src/screens/VerdadOShotScreen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <AppProvider>
+        <NavigationContainer>
+          <StatusBar style="light" />
+          <Stack.Navigator
+            initialRouteName="Home"
+            screenOptions={{
+              headerShown: false,
+              animation: 'slide_from_right',
+              contentStyle: { backgroundColor: '#0A0A0F' },
+            }}
+          >
+            <Stack.Screen name="Home" component={HomeScreen} />
+            <Stack.Screen name="GameSetup" component={GameSetupScreen} />
+            <Stack.Screen name="Ruleta" component={RuletaScreen} />
+            <Stack.Screen name="VerdadOShot" component={VerdadOShotScreen} />
+            <Stack.Screen name="Retos" component={RetosScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </AppProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
