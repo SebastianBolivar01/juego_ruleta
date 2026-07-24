@@ -10,9 +10,9 @@ Aplicación de juegos para fiestas diseñada con un estilo minimalista y neón. 
 
 ## Descargar la App (APK)
 
-📥 [**Descargar Fiesta Shots (APK Android)**](https://github.com/TU-USUARIO/TU-REPO/releases/latest/download/FiestaShots.apk)
+📥 [**Descargar Fiesta Shots (APK Android)**](https://github.com/SebastianBolivar01/juego_ruleta/releases/latest/download/FiestaShots.apk)
 
-*(Nota: Reemplaza este link cuando subas tu primera "Release" en GitHub con el archivo APK)*
+*(Nota: Este link funcionará en cuanto subas tu primer APK a la pestaña de "Releases" en GitHub)*
 
 ## Tecnologías
 
@@ -27,7 +27,7 @@ Si deseas correr el proyecto en tu máquina local:
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/TU-USUARIO/TU-REPO.git
+   git clone https://github.com/SebastianBolivar01/juego_ruleta.git
    ```
 2. Instala las dependencias:
    ```bash
