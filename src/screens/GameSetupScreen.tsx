@@ -18,6 +18,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '../context/AppContext';
 import { CATEGORIAS } from '../data/retos';
 import { NIVELES_VERDAD } from '../data/verdad';
+import { NIVELES_YO_NUNCA } from '../data/yonunca';
+import { NIVELES_QUE_PREFIERES } from '../data/queprefieres';
 import { RootStackParamList } from '../types/navigation';
 
 type GameSetupScreenProps = {
@@ -38,6 +40,12 @@ export default function GameSetupScreen({ navigation, route }: GameSetupScreenPr
     nivelesVerdadActivos,
     toggleNivelVerdad,
     getVerdadesActivas,
+    nivelesYoNuncaActivos,
+    toggleNivelYoNunca,
+    getYoNuncaActivas,
+    nivelesQuePrefieresActivos,
+    toggleNivelQuePrefieres,
+    getQuePrefieresActivas,
   } = useApp();
 
   const [nuevoNombre, setNuevoNombre] = useState('');
@@ -97,7 +105,7 @@ export default function GameSetupScreen({ navigation, route }: GameSetupScreenPr
         return;
       }
       navigation.navigate('Ruleta');
-    } else {
+    } else if (gameId === 'verdad_shot') {
       const algunNivelActivo = Object.values(nivelesVerdadActivos).some(val => val);
       if (!algunNivelActivo) {
         Alert.alert('Sin niveles', 'Activa al menos un nivel de intensidad.');
@@ -108,6 +116,29 @@ export default function GameSetupScreen({ navigation, route }: GameSetupScreenPr
         return;
       }
       navigation.navigate('VerdadOShot');
+    } else if (gameId === 'yo_nunca') {
+      const algunNivelActivo = Object.values(nivelesYoNuncaActivos).some(val => val);
+      if (!algunNivelActivo) {
+        Alert.alert('Sin niveles', 'Activa al menos un nivel de intensidad.');
+        return;
+      }
+      if (getYoNuncaActivas().length === 0) {
+        Alert.alert('Sin frases', 'No hay frases disponibles para los niveles activados.');
+        return;
+      }
+      navigation.navigate('YoNunca');
+    } else {
+      // que_prefieres
+      const algunNivelActivo = Object.values(nivelesQuePrefieresActivos).some(val => val);
+      if (!algunNivelActivo) {
+        Alert.alert('Sin niveles', 'Activa al menos un nivel de intensidad.');
+        return;
+      }
+      if (getQuePrefieresActivas().length === 0) {
+        Alert.alert('Sin dilemas', 'No hay dilemas disponibles para los niveles activados.');
+        return;
+      }
+      navigation.navigate('QuePrefieres');
     }
   };
 
@@ -206,7 +237,13 @@ export default function GameSetupScreen({ navigation, route }: GameSetupScreenPr
               {gameId === 'ruleta' ? 'categorías' : 'intensidad'}
             </Text>
             <Text style={styles.sectionSubtitle}>
-              {gameId === 'ruleta' ? 'elige los tipos de retos' : 'elige el nivel de las preguntas'}
+              {gameId === 'ruleta'
+                ? 'elige los tipos de retos'
+                : gameId === 'verdad_shot'
+                ? 'elige el nivel de las preguntas'
+                : gameId === 'yo_nunca'
+                ? 'elige el nivel de las frases'
+                : 'elige el nivel de los dilemas'}
             </Text>
 
             <View style={styles.categoriasList}>
@@ -249,6 +286,56 @@ export default function GameSetupScreen({ navigation, route }: GameSetupScreenPr
                         onValueChange={() => toggleNivelVerdad(key)}
                         trackColor={{ false: 'rgba(255,255,255,0.06)', true: '#F472B6' + '66' }}
                         thumbColor={activo ? '#F472B6' : 'rgba(255,255,255,0.3)'}
+                      />
+                    </View>
+                  );
+                })}
+
+              {gameId === 'yo_nunca' &&
+                Object.keys(NIVELES_YO_NUNCA).map(key => {
+                  const nivel = NIVELES_YO_NUNCA[key as keyof typeof NIVELES_YO_NUNCA];
+                  const activo = nivelesYoNuncaActivos[key];
+                  return (
+                    <View key={key} style={styles.categoriaItem}>
+                      <View style={styles.categoriaInfo}>
+                        <View style={[styles.categoriaDot, { backgroundColor: nivel.color }]} />
+                        <View>
+                          <Text style={[styles.categoriaLabel, activo && { color: 'rgba(255,255,255,0.9)' }]}>
+                            {nivel.label}
+                          </Text>
+                          <Text style={styles.categoriaDescripcion}>{nivel.descripcion}</Text>
+                        </View>
+                      </View>
+                      <Switch
+                        value={activo}
+                        onValueChange={() => toggleNivelYoNunca(key)}
+                        trackColor={{ false: 'rgba(255,255,255,0.06)', true: '#60A5FA' + '66' }}
+                        thumbColor={activo ? '#60A5FA' : 'rgba(255,255,255,0.3)'}
+                      />
+                    </View>
+                  );
+                })}
+
+              {gameId === 'que_prefieres' &&
+                Object.keys(NIVELES_QUE_PREFIERES).map(key => {
+                  const nivel = NIVELES_QUE_PREFIERES[key as keyof typeof NIVELES_QUE_PREFIERES];
+                  const activo = nivelesQuePrefieresActivos[key];
+                  return (
+                    <View key={key} style={styles.categoriaItem}>
+                      <View style={styles.categoriaInfo}>
+                        <View style={[styles.categoriaDot, { backgroundColor: nivel.color }]} />
+                        <View>
+                          <Text style={[styles.categoriaLabel, activo && { color: 'rgba(255,255,255,0.9)' }]}>
+                            {nivel.label}
+                          </Text>
+                          <Text style={styles.categoriaDescripcion}>{nivel.descripcion}</Text>
+                        </View>
+                      </View>
+                      <Switch
+                        value={activo}
+                        onValueChange={() => toggleNivelQuePrefieres(key)}
+                        trackColor={{ false: 'rgba(255,255,255,0.06)', true: '#FBBF24' + '66' }}
+                        thumbColor={activo ? '#FBBF24' : 'rgba(255,255,255,0.3)'}
                       />
                     </View>
                   );
@@ -446,6 +533,12 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.45)',
     fontSize: 15,
     fontWeight: '500',
+  },
+  categoriaDescripcion: {
+    color: 'rgba(255,255,255,0.2)',
+    fontSize: 11,
+    marginTop: 2,
+    textTransform: 'lowercase',
   },
   playButton: {
     backgroundColor: '#34D399',

@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Reto, RETOS_INICIALES } from '../data/retos';
 import { PreguntaVerdad, VERDADES_INICIALES } from '../data/verdad';
+import { YoNuncaFrase, YO_NUNCA_INICIALES } from '../data/yonunca';
+import { DilemaQuePrefieres, QUE_PREFIERES_INICIALES } from '../data/queprefieres';
 
 export interface Participante {
   id: string;
@@ -41,6 +43,20 @@ interface AppContextType {
   toggleVerdad: (id: string) => void;
   toggleNivelVerdad: (nivel: string) => void;
   getVerdadesActivas: () => PreguntaVerdad[];
+
+  // Yo Nunca
+  yoNunca: YoNuncaFrase[];
+  nivelesYoNuncaActivos: Record<string, boolean>;
+  toggleYoNunca: (id: string) => void;
+  toggleNivelYoNunca: (nivel: string) => void;
+  getYoNuncaActivas: () => YoNuncaFrase[];
+
+  // ¿Qué Prefieres?
+  quePrefieres: DilemaQuePrefieres[];
+  nivelesQuePrefieresActivos: Record<string, boolean>;
+  toggleQuePrefieres: (id: string) => void;
+  toggleNivelQuePrefieres: (nivel: string) => void;
+  getQuePrefieresActivas: () => DilemaQuePrefieres[];
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -68,6 +84,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [nivelesVerdadActivos, setNivelesVerdadActivos] = useState<Record<string, boolean>>({
     suave: true,
     fuerte: true,
+    extremo: false,
+  });
+
+  const [yoNunca, setYoNunca] = useState<YoNuncaFrase[]>(YO_NUNCA_INICIALES);
+  const [nivelesYoNuncaActivos, setNivelesYoNuncaActivos] = useState<Record<string, boolean>>({
+    suave: true,
+    atrevido: true,
+    extremo: false,
+  });
+
+  const [quePrefieres, setQuePrefieres] = useState<DilemaQuePrefieres[]>(QUE_PREFIERES_INICIALES);
+  const [nivelesQuePrefieresActivos, setNivelesQuePrefieresActivos] = useState<Record<string, boolean>>({
+    suave: true,
+    picante: true,
     extremo: false,
   });
 
@@ -112,6 +142,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const getVerdadesActivas = () => {
     return verdades.filter(v => v.activo && nivelesVerdadActivos[v.nivel]);
+  };
+
+  const toggleYoNunca = (id: string) => {
+    setYoNunca(prev => prev.map(f => (f.id === id ? { ...f, activo: !f.activo } : f)));
+  };
+
+  const toggleNivelYoNunca = (nivel: string) => {
+    setNivelesYoNuncaActivos(prev => ({ ...prev, [nivel]: !prev[nivel] }));
+  };
+
+  const getYoNuncaActivas = () => {
+    return yoNunca.filter(f => f.activo && nivelesYoNuncaActivos[f.nivel]);
+  };
+
+  const toggleQuePrefieres = (id: string) => {
+    setQuePrefieres(prev => prev.map(d => (d.id === id ? { ...d, activo: !d.activo } : d)));
+  };
+
+  const toggleNivelQuePrefieres = (nivel: string) => {
+    setNivelesQuePrefieresActivos(prev => ({ ...prev, [nivel]: !prev[nivel] }));
+  };
+
+  const getQuePrefieresActivas = () => {
+    return quePrefieres.filter(d => d.activo && nivelesQuePrefieresActivos[d.nivel]);
   };
 
   const getRetoAleatorio = (ganador: Participante): { texto: string; categoria: string } | null => {
@@ -167,6 +221,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
         toggleVerdad,
         toggleNivelVerdad,
         getVerdadesActivas,
+        yoNunca,
+        nivelesYoNuncaActivos,
+        toggleYoNunca,
+        toggleNivelYoNunca,
+        getYoNuncaActivas,
+        quePrefieres,
+        nivelesQuePrefieresActivos,
+        toggleQuePrefieres,
+        toggleNivelQuePrefieres,
+        getQuePrefieresActivas,
       }}
     >
       {children}

@@ -12,7 +12,6 @@ Aplicación de juegos para fiestas diseñada con un estilo minimalista y neón. 
 
 📥 [**Descargar Fiesta Shots (APK Android)**](https://github.com/SebastianBolivar01/juego_ruleta/releases/latest/download/FiestaShots.apk)
 
-*(Nota: Este link funcionará en cuanto subas tu primer APK a la pestaña de "Releases" en GitHub)*
 
 ## Tecnologías
 

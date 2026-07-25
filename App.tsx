@@ -10,6 +10,8 @@ import GameSetupScreen from './src/screens/GameSetupScreen';
 import RuletaScreen from './src/screens/RuletaScreen';
 import RetosScreen from './src/screens/RetosScreen';
 import VerdadOShotScreen from './src/screens/VerdadOShotScreen';
+import YoNuncaScreen from './src/screens/YoNuncaScreen';
+import QuePrefieresScreen from './src/screens/QuePrefieresScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -32,6 +34,8 @@ export default function App() {
             <Stack.Screen name="Ruleta" component={RuletaScreen} />
             <Stack.Screen name="VerdadOShot" component={VerdadOShotScreen} />
             <Stack.Screen name="Retos" component={RetosScreen} />
+            <Stack.Screen name="YoNunca" component={YoNuncaScreen} />
+            <Stack.Screen name="QuePrefieres" component={QuePrefieresScreen} />
           </Stack.Navigator>
         </NavigationContainer>
       </AppProvider>
